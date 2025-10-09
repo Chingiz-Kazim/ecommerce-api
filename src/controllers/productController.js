@@ -6,7 +6,7 @@ export const getAll = async (req, res) => {
         res.json(products);
     }catch(error){
         console.error(error);
-        res.status(500).json({ message: "Ошибка при получении списка продуктов" });
+        res.status(500).json({ message: "Error retrieving product list" });
     }
 };
 
@@ -23,11 +23,11 @@ export const getById = async (req, res) => {
     try{
         const product = await productService.getProductById(req.params.id);
         if(!product){
-            return res.status(404).json({ message: "Продукт не найден" });
+            return res.status(404).json({ message: "Product not found" });
         }
         res.json(product);
     }catch(error){
-        res.status(500).json({ message: "Ошибка при получении продукта" });
+        res.status(500).json({ message: "Error receiving product" });
     }
 };
 
@@ -36,7 +36,7 @@ export const create = async (req, res) => {
     const product = await productService.createProduct(req.body);
     res.status(201).json(product);
   } catch (error) {
-    res.status(500).json({ message: "Ошибка при создании продукта" });
+    res.status(500).json({ message: "Error creating product" });
   }
 };
 
