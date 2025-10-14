@@ -36,7 +36,7 @@ export async function createOrder(userId, items){
         let total = 0;
         for(const item of items){
             const {rows: productRows} = await client.query(`
-                SELECT * FROM products WHERE id = $1`, [item.product_id]
+                SELECT * FROM products WHERE id = $1 FOR UPDATE`, [item.product_id]
             );
             const product = productRows[0];
 
@@ -44,7 +44,7 @@ export async function createOrder(userId, items){
                 throw new Error(`Product with ID ${item.product_id} not found`);
             }
             if(product.quantity_in_stock < item.quantity){
-                throw new Error(`Not enough product ${product.name} in stock`);
+                throw new Error(`Not enough product ${product.name} in stock, available: ${product.quantity_in_stock}`);
             }
 
             total += Number(product.price) * item.quantity;
